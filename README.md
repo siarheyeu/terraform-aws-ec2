@@ -5,7 +5,7 @@
 ![GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=github-actions&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-A production-ready, modular Infrastructure as Code (IaC) project to deploy a highly available AWS environment with EC2 instances, custom VPC, and secure networking. 
+A production-ready, modular Infrastructure as Code (IaC) project to deploy a highly available AWS environment with EC2 instances, custom VPC, and secure networking.
 
 This repository follows Terraform best practices: separation of environments, remote state management, and automated CI checks.
 
@@ -25,7 +25,7 @@ graph TD
     
     style EC2 fill:#ff9900,stroke:#333,stroke-width:2px
     style VPC fill:#f9f9f9,stroke:#232f3e,stroke-width:2px
-
+```
 
 ✨ Features
 Modular Design: Reusable network and ec2 modules.
@@ -61,8 +61,7 @@ An AWS Account with permissions to create VPCs, EC2, S3, and DynamoDB.
 
 🚦 Getting Started
 1. Bootstrap Remote State (One-time setup)
-Terraform needs an S3 bucket to store the .tfstate file and a DynamoDB table for state locking.
-Create them manually in AWS (or via a bootstrap script):
+Terraform needs an S3 bucket to store the .tfstate file and a DynamoDB table for state locking. Create them manually in AWS (or via a bootstrap script):
 
 S3 Bucket: your-unique-terraform-state-bucket (enable versioning)
 
@@ -93,8 +92,7 @@ To avoid AWS charges, tear down the environment when you're done:
 bash
 terraform destroy -auto-approve
 🤖 CI/CD Pipeline
-This project includes a GitHub Actions workflow (.github/workflows/terraform.yml) that triggers on Pull Requests to the main branch.
-It performs the following checks:
+This project includes a GitHub Actions workflow (.github/workflows/terraform.yml) that triggers on Pull Requests to the main branch. It performs the following checks:
 
 terraform fmt -check (Ensures code formatting)
 
@@ -108,6 +106,5 @@ To enable AWS authentication in GitHub Actions, configure OpenID Connect (OIDC) 
 
 ⚠️ Security Warning
 Never commit terraform.tfstate or .terraform directories to version control.
+
 The provided .gitignore handles this, but always double-check before pushing. For production environments, ensure SSH access (port 22) in the Security Group is restricted to your specific IP address, not 0.0.0.0/0.
-
-
