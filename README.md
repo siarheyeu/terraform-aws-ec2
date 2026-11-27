@@ -39,7 +39,7 @@ CI/CD Ready: GitHub Actions workflow for fmt, validate, and plan.
 Security: Custom Security Groups, isolated VPC.
 
 📂 Project Structure
-text
+```
 terraform-aws-ec2/
 ├── .github/workflows/    # CI/CD pipeline (GitHub Actions)
 ├── environments/         # Environment-specific configurations
@@ -50,6 +50,7 @@ terraform-aws-ec2/
 │   └── ec2/              # EC2 Instances, Security Groups
 ├── .gitignore            # Ignores state files and .terraform directories
 └── README.md
+```
 🛠️ Prerequisites
 Before you begin, ensure you have the following installed:
 
