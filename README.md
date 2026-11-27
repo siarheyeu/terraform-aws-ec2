@@ -51,60 +51,74 @@ terraform-aws-ec2/
 ├── .gitignore            # Ignores state files and .terraform directories
 └── README.md
 ```
-🛠️ Prerequisites
+## 🛠️ Prerequisites
+
 Before you begin, ensure you have the following installed:
+- [Terraform](https://developer.hashicorp.com/terraform/downloads) (>= 1.6.0)
+- [AWS CLI](https://aws.amazon.com/cli/) (configured with `aws configure`)
+- An AWS Account with permissions to create VPCs, EC2, S3, and DynamoDB.
 
-Terraform (>= 1.6.0)
+## 🚦 Getting Started
 
-AWS CLI (configured with aws configure)
+### 1. Bootstrap Remote State (One-time setup)
 
-An AWS Account with permissions to create VPCs, EC2, S3, and DynamoDB.
+Terraform needs an S3 bucket to store the `.tfstate` file and a DynamoDB table for state locking. Create them manually in AWS (or via a bootstrap script):
 
-🚦 Getting Started
-1. Bootstrap Remote State (One-time setup)
-Terraform needs an S3 bucket to store the .tfstate file and a DynamoDB table for state locking. Create them manually in AWS (or via a bootstrap script):
+- **S3 Bucket:** `your-unique-terraform-state-bucket` (enable versioning)
+- **DynamoDB Table:** `terraform-locks` (Partition key: `LockID`, type: String)
 
-S3 Bucket: your-unique-terraform-state-bucket (enable versioning)
+*Note: Update the `bucket` and `dynamodb_table` values in `environments/dev/backend.tf` to match your resources.*
 
-DynamoDB Table: terraform-locks (Partition key: LockID, type: String)
+### 2. Deploy the Infrastructure
 
-Note: Update the bucket and dynamodb_table values in environments/dev/backend.tf to match your resources.
+Navigate to the `dev` environment:
 
-2. Deploy the Infrastructure
-Navigate to the dev environment:
-
-bash
+```bash
 cd environments/dev
+```
+
 Initialize Terraform (downloads providers and connects to backend):
 
-bash
+```bash
 terraform init
+```
+
 Review the execution plan:
 
-bash
+```bash
 terraform plan
+```
+
 Apply the configuration:
 
-bash
+```bash
 terraform apply -auto-approve
-3. Destroy Infrastructure
+```
+
+### 3. Destroy Infrastructure
+
 To avoid AWS charges, tear down the environment when you're done:
 
-bash
+```bash
 terraform destroy -auto-approve
-🤖 CI/CD Pipeline
-This project includes a GitHub Actions workflow (.github/workflows/terraform.yml) that triggers on Pull Requests to the main branch. It performs the following checks:
+```
 
-terraform fmt -check (Ensures code formatting)
+## 🤖 CI/CD Pipeline
 
-terraform init (Initializes the backend)
+This project includes a GitHub Actions workflow (`.github/workflows/terraform.yml`) that triggers on Pull Requests to the `main` branch. It performs the following checks:
 
-terraform validate (Validates syntax)
+1. `terraform fmt -check` (Ensures code formatting)
+2. `terraform init` (Initializes the backend)
+3. `terraform validate` (Validates syntax)
+4. `terraform plan` (Generates a speculative plan)
 
-terraform plan (Generates a speculative plan)
+*To enable AWS authentication in GitHub Actions, configure [OpenID Connect (OIDC)](https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services) and update the `role-to-assume` in the workflow file.*
 
-To enable AWS authentication in GitHub Actions, configure OpenID Connect (OIDC) and update the role-to-assume in the workflow file.
+## ⚠️ Security Warning
 
+**Never commit `terraform.tfstate` or `.terraform` directories to version control.**
+
+The provided `.gitignore` handles this, but always double-check before pushing. For production environments, ensure SSH access (port 22) in the Security Group is restricted to your specific IP address, not `0.0.0.0/0`.
 ⚠️ Security Warning
 Never commit terraform.tfstate or .terraform directories to version control.
 
